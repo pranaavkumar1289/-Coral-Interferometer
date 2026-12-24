@@ -1,0 +1,2 @@
+export function evaluate(s){if(s.status!=='playing')return;if(s.energy<=12&&Math.abs(s.splitters[0]-s.splitters[1])===1)s.status='won';else if(s.moves<=0)s.status='lost';}
+export function isStageClear(s){return s.status==='won';}
