@@ -1,0 +1,2 @@
+export function getBarriers(time){return [{x:470,y:235+Math.sin(time*1.35)*48,w:28,h:68},{x:470,y:405+Math.sin(time*1.1+2)*42,w:28,h:68}];}
+export function drawBarriers(ctx,time){ctx.save();ctx.shadowBlur=20;ctx.shadowColor='#ff9979';ctx.fillStyle='#bd756d';for(const b of getBarriers(time)){ctx.fillRect(b.x,b.y,b.w,b.h);ctx.fillStyle='#ffc2a8';ctx.fillRect(b.x+8,b.y+8,4,b.h-16);ctx.fillStyle='#bd756d';}ctx.restore();}
