@@ -1,0 +1,4 @@
+import {clamp} from './math.js';
+export function sentryAt(t){return {x:480+Math.sin(t*.72)*155,y:300+Math.sin(t*1.44)*12};}
+export function updateSentry(s,dt){const p=sentryAt(s.time),danger=Math.abs(p.x-480)<72&&s.energy>12;s.alert=clamp(s.alert+(danger?dt*15:-dt*8),0,100);if(s.alert>=100)s.status='lost';}
+export function drawSentry(ctx,t,alert){const p=sentryAt(t);ctx.save();ctx.translate(p.x,p.y);ctx.shadowBlur=20;ctx.shadowColor='#ff9b83';ctx.fillStyle='#6c3541';ctx.beginPath();ctx.arc(0,0,17,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ffb29c';ctx.fillRect(-9,-3,18,6);ctx.fillStyle='#fff0d7';ctx.fillRect(-5,-2,3,3);ctx.fillRect(3,-2,3,3);ctx.restore();}
